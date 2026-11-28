@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Palestrante — Palestra Q&A</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="/" class="btn btn-secondary btn-sm">Início</a>
+        <span id="room-code-badge" class="brand-badge">---</span>
+        <h1 id="room-title" class="brand-title">Painel do Palestrante</h1>
+      </div>
+      <div class="topbar-meta">
+        <span id="conn-stats" class="badge badge-muted">0 espectadores</span>
+        <span id="ws-status" class="status-pill">
+          <span class="status-dot"></span>
+          <span class="status-text">Conectando...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Auth prompt if speaker_key is missing or invalid -->
+    <section id="auth-gate" class="card container-narrow hidden" style="margin: 24px auto;">
+      <h2 style="margin-top: 0;">Acesso do Palestrante</h2>
+      <p style="color: var(--text-muted);">
+        Informe a chave do palestrante para gerenciar as perguntas da sala <strong id="auth-room-code"></strong>.
+      </p>
+      <form id="auth-form">
+        <div class="field">
+          <label for="auth-key-input">Chave do palestrante</label>
+          <input id="auth-key-input" class="input" type="password" required autocomplete="off">
+        </div>
+        <div id="auth-error" class="alert alert-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full">Entrar no painel</button>
+      </form>
+    </section>
+
+    <!-- Closed notice -->
+    <section id="closed-banner" class="card container-narrow hidden" style="margin: 24px auto; text-align: center;">
+      <h2 style="margin-top: 0;">Palestra finalizada</h2>
+      <p id="closed-reason" style="color: var(--text-muted);">
+        A sala foi encerrada e todas as perguntas foram apagadas da memória.
+      </p>
+      <a href="/" class="btn btn-primary">Criar nova palestra</a>
+    </section>
+
+    <!-- Active Speaker Workspace -->
+    <section id="speaker-main" class="hidden">
+      <div class="share-bar">
+        <button id="copy-spectator-btn" type="button" class="btn btn-secondary btn-sm">
+          Copiar link Espectador
+        </button>
+        <button id="open-screen-btn" type="button" class="btn btn-secondary btn-sm">
+          Abrir Telão Público
+        </button>
+        <button id="copy-key-btn" type="button" class="btn btn-secondary btn-sm">
+          Copiar chave do palestrante
+        </button>
+        <button id="end-lecture-btn" type="button" class="btn btn-danger-outline btn-sm" style="margin-left: auto;">
+          Finalizar palestra
+        </button>
+      </div>
+
+      <div id="speaker-error" class="alert alert-error hidden"></div>
+
+      <!-- Active question focus panel -->
+      <section id="active-question-section" class="card" style="margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <h2 style="margin: 0; font-size: 1.1rem;">Pergunta ativa / em leitura no telão</h2>
+          <span id="active-badge" class="badge badge-muted">Nenhuma aberta</span>
+        </div>
+
+        <div id="active-question-container"></div>
+      </section>
+
+      <!-- Mobile tabs (hidden on wide desktop where both columns show or switch cleanly) -->
+      <div class="tabs" id="speaker-tabs">
+        <button type="button" class="tab-btn active" data-panel-tab="pending">
+          Pendentes (<span id="pending-count-tab">0</span>)
+        </button>
+        <button type="button" class="tab-btn" data-panel-tab="completed">
+          Concluídas (<span id="completed-count-tab">0</span>)
+        </button>
+      </div>
+
+      <div class="grid-speaker">
+        <!-- Pending queue -->
+        <section id="pending-panel" class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+            <div>
+              <h2 style="margin: 0; font-size: 1.1rem;">Fila de Perguntas Pendentes</h2>
+              <p style="margin: 2px 0 0; font-size: 0.82rem; color: var(--text-muted);">
+                Ordene a sequência com ↑ ↓ Topo ou selecione uma pergunta para responder agora.
+              </p>
+            </div>
+            <button id="activate-next-btn" type="button" class="btn btn-primary btn-sm hidden">
+              Abrir próxima (#1)
+            </button>
+          </div>
+          <div id="pending-list" class="question-list"></div>
+        </section>
+
+        <!-- Completed list -->
+        <section id="completed-panel" class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h2 style="margin: 0; font-size: 1.1rem;">Perguntas Concluídas</h2>
+            <span id="completed-count-badge" class="badge badge-muted">0</span>
+          </div>
+          <div id="completed-list" class="question-list"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Double-confirmation Modal to end lecture and wipe memory -->
+  <div id="end-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2>Finalizar palestra e apagar dados?</h2>
+      <p>
+        Esta ação encerra a sala imediatamente e <strong>apaga permanentemente</strong> todas as perguntas
+        e informações da memória do servidor. Não é possível desfazer.
+      </p>
+
+      <div class="field">
+        <label for="confirm-code-input">
+          Para confirmar, digite o código da sala: <strong id="confirm-code-expected"></strong>
+        </label>
+        <input
+          id="confirm-code-input"
+          class="input input-code"
+          type="text"
+          placeholder="Digite o código da sala"
+          autocomplete="off"
+        >
+      </div>
+
+      <label class="toggle-row" for="confirm-checkbox" style="margin-bottom: 8px;">
+        <input id="confirm-checkbox" type="checkbox">
+        <span>
+          <span class="toggle-title">Confirmo o encerramento definitivo</span>
+          <span class="toggle-desc">Estou ciente de que todos os dados serão apagados agora.</span>
+        </span>
+      </label>
+
+      <div id="confirm-modal-error" class="alert alert-error hidden"></div>
+
+      <div class="modal-actions">
+        <button id="cancel-end-btn" type="button" class="btn btn-secondary">Cancelar</button>
+        <button id="confirm-end-btn" type="button" class="btn btn-danger" disabled>
+          Confirmar encerramento
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/speaker.js"></script>
+</body>
+</html>

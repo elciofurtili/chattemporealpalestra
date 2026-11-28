@@ -1,0 +1,14 @@
+/home/furtili/workspace/chattemporealpalestra/target/debug/build/serde/1656d03b6c3598fd/out/serde-1656d03b6c3598fd.d: /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/furtili/workspace/chattemporealpalestra/target/debug/build/serde/450c52c7ee7b70ee/out/private.rs
+
+/home/furtili/workspace/chattemporealpalestra/target/debug/build/serde/1656d03b6c3598fd/out/libserde-1656d03b6c3598fd.rlib: /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/furtili/workspace/chattemporealpalestra/target/debug/build/serde/450c52c7ee7b70ee/out/private.rs
+
+/home/furtili/workspace/chattemporealpalestra/target/debug/build/serde/1656d03b6c3598fd/out/libserde-1656d03b6c3598fd.rmeta: /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/furtili/workspace/chattemporealpalestra/target/debug/build/serde/450c52c7ee7b70ee/out/private.rs
+
+/home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs:
+/home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs:
+/home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs:
+/home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs:
+/home/furtili/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs:
+/home/furtili/workspace/chattemporealpalestra/target/debug/build/serde/450c52c7ee7b70ee/out/private.rs:
+
+# env-dep:OUT_DIR=/home/furtili/workspace/chattemporealpalestra/target/debug/build/serde/450c52c7ee7b70ee/out

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palestra Q&A — Perguntas em Tempo Real</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">RUST + WS</span>
+        <h1 class="brand-title">Palestra Q&amp;A</h1>
+      </div>
+      <div class="topbar-meta">
+        <span class="badge badge-muted">Em memória • Sem persistência</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Perguntas e Respostas ao Vivo</h1>
+      <p>
+        Conecte espectadores, palestrante e o telão do auditório em tempo real.
+        Os dados existem apenas enquanto a palestra estiver ativa.
+      </p>
+    </section>
+
+    <section class="grid-3">
+      <!-- Espectador -->
+      <article class="card">
+        <span class="badge badge-primary">Espectador</span>
+        <h2 style="margin: 10px 0 6px;">Participar da Palestra</h2>
+        <p style="margin: 0 0 16px; color: var(--text-muted); font-size: 0.92rem;">
+          Digite o código informado no auditório para enviar suas perguntas ao vivo.
+        </p>
+
+        <form id="spectator-join-form">
+          <div class="field">
+            <label for="spectator-code">Código da palestra</label>
+            <input
+              id="spectator-code"
+              class="input input-code"
+              type="text"
+              placeholder="Ex.: RUST26"
+              maxlength="20"
+              required
+              autocomplete="off"
+            >
+          </div>
+          <div id="spectator-error" class="alert alert-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Entrar na sala</button>
+        </form>
+      </article>
+
+      <!-- Palestrante -->
+      <article class="card">
+        <span class="badge badge-success">Palestrante</span>
+        <h2 style="margin: 10px 0 6px;">Gerenciar Perguntas</h2>
+
+        <div class="tabs" style="margin-top: 12px;">
+          <button type="button" class="tab-btn active" data-speaker-tab="create">Criar sala</button>
+          <button type="button" class="tab-btn" data-speaker-tab="enter">Já tenho sala</button>
+        </div>
+
+        <form id="create-room-form">
+          <div class="field">
+            <label for="room-title">Título da palestra (opcional)</label>
+            <input
+              id="room-title"
+              class="input"
+              type="text"
+              placeholder="Ex.: Sistemas em Tempo Real com Rust"
+              maxlength="100"
+            >
+          </div>
+          <div class="field">
+            <label for="custom-code">Código personalizado (opcional)</label>
+            <input
+              id="custom-code"
+              class="input input-code"
+              type="text"
+              placeholder="Deixe vazio para gerar automático"
+              maxlength="20"
+              autocomplete="off"
+            >
+          </div>
+          <div class="field">
+            <label for="custom-key">Chave/PIN do palestrante (opcional)</label>
+            <input
+              id="custom-key"
+              class="input"
+              type="text"
+              placeholder="Deixe vazio para gerar automático"
+              maxlength="32"
+              autocomplete="off"
+            >
+          </div>
+          <div id="create-error" class="alert alert-error hidden"></div>
+          <button type="submit" class="btn btn-success btn-full">Iniciar palestra agora</button>
+        </form>
+
+        <form id="speaker-enter-form" class="hidden">
+          <div class="field">
+            <label for="speaker-code">Código da palestra</label>
+            <input
+              id="speaker-code"
+              class="input input-code"
+              type="text"
+              placeholder="Ex.: RUST26"
+              maxlength="20"
+              required
+              autocomplete="off"
+            >
+          </div>
+          <div class="field">
+            <label for="speaker-key">Chave do palestrante</label>
+            <input
+              id="speaker-key"
+              class="input"
+              type="password"
+              placeholder="Informe a chave da sala"
+              maxlength="32"
+              required
+              autocomplete="off"
+            >
+          </div>
+          <div id="speaker-enter-error" class="alert alert-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Abrir painel do palestrante</button>
+        </form>
+      </article>
+
+      <!-- Telão -->
+      <article class="card">
+        <span class="badge badge-warning">Telão Público</span>
+        <h2 style="margin: 10px 0 6px;">Dashboard do Projetor</h2>
+        <p style="margin: 0 0 16px; color: var(--text-muted); font-size: 0.92rem;">
+          Exibe em tela cheia somente a pergunta aberta pelo palestrante no momento.
+        </p>
+
+        <form id="screen-join-form">
+          <div class="field">
+            <label for="screen-code">Código da palestra</label>
+            <input
+              id="screen-code"
+              class="input input-code"
+              type="text"
+              placeholder="Ex.: RUST26"
+              maxlength="20"
+              required
+              autocomplete="off"
+            >
+          </div>
+          <div id="screen-error" class="alert alert-error hidden"></div>
+          <button type="submit" class="btn btn-secondary btn-full">Abrir telão</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/home.js"></script>
+</body>
+</html>

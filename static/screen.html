@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telão Público — Palestra Q&A</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div class="screen-page">
+    <header class="screen-header">
+      <div>
+        <h1 id="screen-title" class="screen-title">Palestra ao Vivo</h1>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <div class="screen-code-box">
+          <span style="color: var(--text-muted);">Participe com o código:</span>
+          <strong id="screen-code" style="letter-spacing: 0.08em;">---</strong>
+        </div>
+        <span id="ws-status" class="status-pill">
+          <span class="status-dot"></span>
+          <span class="status-text">Conectando...</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="screen-stage" id="screen-stage">
+      <div class="screen-standby">
+        <h2>Aguardando a próxima pergunta...</h2>
+        <p>Envie sua pergunta pelo celular informando o código da palestra.</p>
+      </div>
+    </main>
+
+    <footer class="screen-footer">
+      <span>Sistema de Q&amp;A em tempo real em Rust</span>
+      <span id="screen-footer-note">Exibindo apenas a pergunta selecionada pelo palestrante</span>
+    </footer>
+  </div>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/screen.js"></script>
+</body>
+</html>

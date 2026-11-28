@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espectador — Palestra Q&A</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <a href="/" class="btn btn-secondary btn-sm">Início</a>
+        <span id="room-code-badge" class="brand-badge">---</span>
+        <h1 id="room-title" class="brand-title">Carregando sala...</h1>
+      </div>
+      <div class="topbar-meta">
+        <span id="ws-status" class="status-pill">
+          <span class="status-dot"></span>
+          <span class="status-text">Conectando...</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container container-narrow">
+    <section id="closed-banner" class="card hidden" style="text-align: center;">
+      <h2 style="margin-top: 0;">Palestra encerrada</h2>
+      <p id="closed-reason" style="color: var(--text-muted);">
+        Esta sala foi encerrada pelo palestrante e todos os dados foram apagados da memória.
+      </p>
+      <a href="/" class="btn btn-primary">Voltar para o início</a>
+    </section>
+
+    <section id="spectator-main">
+      <article class="card" style="margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
+          <h2 style="margin: 0; font-size: 1.15rem;">Enviar pergunta ao palestrante</h2>
+          <span id="room-queue-info" class="badge badge-muted">0 na fila</span>
+        </div>
+
+        <form id="question-form">
+          <div class="field">
+            <label for="author-name">Seu nome</label>
+            <input
+              id="author-name"
+              class="input"
+              type="text"
+              placeholder="Como devemos chamar você?"
+              maxlength="60"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="question-text">Sua pergunta</label>
+            <textarea
+              id="question-text"
+              class="textarea"
+              placeholder="Escreva sua pergunta para a palestra..."
+              maxlength="600"
+              required
+            ></textarea>
+            <div class="field-hint">
+              <span>Enviada em tempo real para o painel do palestrante</span>
+              <span id="char-count">0 / 600</span>
+            </div>
+          </div>
+
+          <label class="toggle-row" for="show-name">
+            <input id="show-name" type="checkbox" checked>
+            <span>
+              <span class="toggle-title">Exibir meu nome no telão público</span>
+              <span id="show-name-hint" class="toggle-desc">
+                Marcado: seu nome aparecerá no telão caso sua pergunta seja aberta.
+              </span>
+            </span>
+          </label>
+
+          <div id="form-error" class="alert alert-error hidden"></div>
+          <div id="form-success" class="alert alert-success hidden"></div>
+
+          <button id="submit-btn" type="submit" class="btn btn-primary btn-full">
+            Enviar pergunta
+          </button>
+        </form>
+      </article>
+
+      <article class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h2 style="margin: 0; font-size: 1.08rem;">Minhas perguntas enviadas</h2>
+          <span id="my-count" class="badge badge-primary">0</span>
+        </div>
+        <div id="my-questions-list" class="question-list">
+          <div class="empty-state">Você ainda não enviou perguntas nesta palestra.</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/spectator.js"></script>
+</body>
+</html>
